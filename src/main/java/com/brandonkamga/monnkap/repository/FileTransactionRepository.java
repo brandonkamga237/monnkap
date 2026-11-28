@@ -54,4 +54,29 @@ public class FileTransactionRepository implements TransactionRepository {
                 .filter(t -> t.getNum().equals(num))
                 .findFirst();
     }
+
+    @Override
+    public Optional<Transaction> updateDescriptionByNum(UUID num, String description) throws IOException {
+        Optional<Transaction> t = getByNum(num);
+        t.get().setDescription(description);
+        return t;
+        
+    }
+
+    @Override
+    public Optional<Transaction> updateAmountByNum(UUID num, BigDecimal amount) throws IOException {
+        Optional<Transaction> t = getByNum(num);
+        t.get().setAmount(amount);
+        return t;
+        
+    }
+
+    @Override
+    public Optional<Transaction> updateTypeByNum(UUID num, TransactionType type) throws IOException {
+        Optional<Transaction> t = getByNum(num);
+        t.get().setTransactionType(type);
+        return t;
+        
+    }
+
 }
